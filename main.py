@@ -10,6 +10,7 @@ def afficher_menu():
     print("2. Afficher les taches")
     print("3. Rechercher une tache")
     print("0. Quitter")
+    print("4. Modifier une tache")
 
 
 def ajouter_tache():
@@ -44,7 +45,28 @@ def rechercher_tache():
         if not trouve:
             print("Aucune tache trouvee.")
 
+def modifier_tache():
+    if len(taches) == 0:
+        print("Aucune tache a modifier.")
+        return
 
+    afficher_taches()
+    try:
+        numero = int(input("Numero de la tache a modifier : "))
+    except ValueError:
+        print("Erreur : veuillez saisir un numero valide.")
+        return
+
+    if numero < 1 or numero > len(taches):
+        print("Erreur : ce numero n'existe pas.")
+        return
+
+    nouveau_titre = input("Nouveau titre : ").strip()
+    if nouveau_titre == "":
+        print("Erreur : le titre ne peut pas etre vide.")
+    else:
+        taches[numero - 1] = nouveau_titre
+        print("Tache modifiee avec succes.")
 choix = ""
 while choix != "0":
     afficher_menu()
@@ -56,6 +78,8 @@ while choix != "0":
         afficher_taches()
     elif choix == "3":
         rechercher_tache()
+    elif choix == "4":
+        modifier_tache()
     elif choix == "0":
         print("Au revoir !")
     else:
